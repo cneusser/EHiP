@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Christian Neusser – Professur Finance &amp; Accounting | EHiP</title>
+  <style>
+    :root {
+      --navy:   #1A3A5C;
+      --teal:   #0D7EA0;
+      --gold:   #E8A020;
+      --green:  #5BB561;   /* EHiP grün-Akzent */
+      --darkgrn:#2F7D32;
+      --light:  #F4F7FA;
+      --text:   #2C2C2C;
+      --white:  #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--white);
+    }
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--navy);
+      z-index: 1000;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .nav-logo { color: var(--white); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.03em; }
+    .nav-logo span { color: var(--green); }
+    .hamburger {
+      display: flex; flex-direction: column; justify-content: space-between;
+      width: 26px; height: 20px; cursor: pointer; z-index: 1100;
+    }
+    .hamburger span { display: block; height: 3px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,8px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-8px); }
+    .nav-menu {
+      display: none; position: fixed;
+      top: 60px; left: 0; right: 0;
+      background: var(--navy); flex-direction: column; padding: 1rem 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .nav-menu.open { display: flex; }
+    .nav-menu a {
+      color: var(--white); text-decoration: none;
+      padding: 0.75rem 2rem; font-size: 0.95rem;
+      border-left: 3px solid transparent; transition: all 0.2s;
+    }
+    .nav-menu a:hover { background: rgba(255,255,255,0.08); border-left-color: var(--green); color: var(--green); }
+
+    /* LAYOUT */
+    main { padding-top: 60px; }
+    section { padding: 4.5rem 1.5rem; }
+    section:nth-child(even) { background: var(--light); }
+    .container { max-width: 960px; margin: 0 auto; }
+    h2.section-title { font-size: 1.75rem; color: var(--navy); margin-bottom: 0.4rem; font-weight: 700; }
+    .section-bar { width: 60px; height: 4px; background: var(--green); margin-bottom: 2.5rem; border-radius: 2px; }
+    h3 { color: var(--teal); font-size: 1.15rem; margin-bottom: 0.5rem; }
+
+    /* HERO */
+    #hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #0f2540 60%, var(--darkgrn) 100%);
+      color: var(--white);
+      padding: 6rem 1.5rem 5rem;
+      text-align: center;
+    }
+    #hero h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.01em;
+    }
+    #hero .subtitle {
+      font-size: 1.15rem; color: var(--green); font-weight: 600;
+      margin-bottom: 1rem; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    #hero .tagline {
+      font-size: 1rem; color: rgba(255,255,255,0.80);
+      max-width: 700px; margin: 0 auto 2rem;
+    }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 0.75rem; margin-top: 1.5rem;
+    }
+    .badge {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+      color: var(--white); padding: 0.4rem 1rem; border-radius: 20px;
+      font-size: 0.85rem; font-weight: 600;
+    }
+    .badge.gold { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+    .badge.green { background: var(--green); border-color: var(--green); color: var(--white); }
+    .cta-btn {
+      display: inline-block; margin-top: 2rem;
+      background: var(--green); color: var(--white); font-weight: 700;
+      padding: 0.75rem 2rem; border-radius: 4px;
+      text-decoration: none; font-size: 0.95rem; letter-spacing: 0.03em;
+      transition: opacity 0.2s;
+    }
+    .cta-btn:hover { opacity: 0.88; }
+
+    /* SHARED-INFO */
+    .shared-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 720px) { .shared-grid { grid-template-columns: 1fr; } }
+    .shared-card {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-top: 5px solid var(--navy);
+    }
+    .shared-card.right { border-top-color: var(--green); }
+    .shared-pct {
+      display: inline-block;
+      background: var(--navy);
+      color: white;
+      padding: 0.3rem 0.9rem;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+    .shared-card.right .shared-pct { background: var(--green); }
+    .shared-card h4 { color: var(--navy); margin-bottom: 0.5rem; font-size: 1.05rem; }
+    .shared-card.right h4 { color: var(--darkgrn); }
+    .shared-card p { font-size: 0.9rem; color: #444; }
+    .shared-card ul { margin-top: 0.5rem; padding-left: 1.2rem; font-size: 0.88rem; color: #555; }
+    .shared-card ul li { margin-bottom: 0.3rem; }
+
+    /* PROFILE */
+    .profile-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem; margin-top: 1.5rem;
+    }
+    @media (max-width: 680px) { .profile-grid { grid-template-columns: 1fr; } }
+    .profile-card {
+      background: var(--white); border-top: 4px solid var(--teal);
+      padding: 1.5rem; border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .profile-card .icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .profile-card h4 {
+      color: var(--navy); font-size: 0.9rem;
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem;
+    }
+    .profile-card p { font-size: 0.92rem; color: #444; }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute;
+      left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(to bottom, var(--teal), var(--navy));
+      border-radius: 2px;
+    }
+    .tl-item { position: relative; margin-bottom: 2.5rem; padding-left: 1.5rem; }
+    .tl-item::before {
+      content: ''; position: absolute;
+      left: -2.15rem; top: 0.45rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--green); border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--teal);
+    }
+    .tl-date { font-size: 0.82rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+    .tl-title { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.1rem; }
+    .tl-org { font-size: 0.92rem; color: var(--teal); font-weight: 600; margin-bottom: 0.4rem; }
+    .tl-body { font-size: 0.9rem; color: #555; }
+    .tl-body strong { color: var(--navy); }
+
+    /* ACAD GRID */
+    .acad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+    @media (max-width: 600px) { .acad-grid { grid-template-columns: 1fr; } }
+    .acad-card {
+      border-left: 4px solid var(--green); padding: 1rem 1.25rem;
+      background: var(--white); border-radius: 0 4px 4px 0;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.06);
+    }
+    .acad-card .degree { font-weight: 700; color: var(--navy); font-size: 1rem; }
+    .acad-card .inst { color: var(--teal); font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .acad-card .years {
+      display: inline-block; background: var(--navy); color: var(--white);
+      font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 12px;
+      font-weight: 600; margin-bottom: 0.4rem;
+    }
+    .acad-card .note { font-size: 0.85rem; color: #555; font-style: italic; }
+
+    /* MUST-HAVE */
+    .musthave-list { margin-top: 1.5rem; }
+    .musthave-item {
+      background: var(--white);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.06);
+      border-left: 5px solid var(--teal);
+    }
+    .musthave-item.full { border-left-color: var(--darkgrn); }
+    .musthave-item.partial { border-left-color: var(--gold); }
+    .musthave-status {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 10px;
+      margin-bottom: 0.4rem;
+    }
+    .status-full { background: #DDF3E2; color: var(--darkgrn); }
+    .status-partial { background: #FFF3DC; color: #8a5a00; }
+    .musthave-item h4 { color: var(--navy); margin-bottom: 0.4rem; font-size: 1rem; }
+    .musthave-item p { font-size: 0.9rem; color: #444; }
+
+    /* TEACH GRID */
+    .teach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem; margin-top: 1.5rem;
+    }
+    .teach-card {
+      background: var(--white); border-radius: 6px;
+      padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      border-top: 4px solid var(--green); transition: transform 0.2s;
+    }
+    .teach-card:hover { transform: translateY(-3px); }
+    .teach-card .tc-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .teach-card h4 { color: var(--navy); font-size: 1rem; margin-bottom: 0.5rem; }
+    .teach-card p { font-size: 0.88rem; color: #555; }
+
+    /* PHASE FLOW (100-day plan) */
+    .phase-flow { display: flex; align-items: stretch; gap: 0; margin-top: 1.5rem; flex-wrap: wrap; }
+    .phase-item {
+      flex: 1; min-width: 130px;
+      background: var(--green); color: white;
+      padding: 1rem 0.75rem; text-align: center;
+      position: relative; font-size: 0.8rem;
+    }
+    .phase-item:not(:last-child)::after {
+      content: '▶'; position: absolute;
+      right: -12px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold); font-size: 1rem; z-index: 2;
+    }
+    .phase-item .phase-num { display: block; font-size: 0.65rem; color: #FFF8DC; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .phase-item .phase-name { display: block; font-weight: 700; font-size: 0.82rem; margin-bottom: 0.25rem; }
+    .phase-item .phase-desc { font-size: 0.72rem; opacity: 0.92; line-height: 1.4; }
+    .phase-item.phase-end { background: var(--navy); }
+    @media (max-width: 640px) {
+      .phase-flow { flex-direction: column; }
+      .phase-item:not(:last-child)::after { content: '▼'; right: auto; left: 50%; bottom: -12px; top: auto; transform: translateX(-50%); }
+    }
+
+    /* RESEARCH */
+    .research-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;
+    }
+    @media (max-width: 800px) { .research-grid { grid-template-columns: 1fr; } }
+    .research-card {
+      background: var(--white); border-radius: 6px;
+      padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .research-card h4 { color: var(--navy); margin-bottom: 0.6rem; font-size: 1rem; }
+    .research-card .rline { display: inline-block; background: var(--green); color: white; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .research-card ul { padding-left: 1.2rem; font-size: 0.88rem; color: #555; }
+    .research-card ul li { margin-bottom: 0.3rem; }
+    .journal-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .j-pill { background: var(--navy); color: white; padding: 0.3rem 0.9rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+    .j-pill.gold { background: var(--gold); color: var(--navy); }
+
+    /* PROFIL-PILLAR (Europa, Digitalisierung, Nachhaltigkeit) */
+    .pillar-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+    @media (max-width: 720px) { .pillar-grid { grid-template-columns: 1fr; } }
+    .pillar-card {
+      background: var(--white); border-radius: 6px; padding: 1.25rem 1.5rem;
+      border-top: 4px solid var(--green); box-shadow: 0 1px 5px rgba(0,0,0,0.06);
+    }
+    .pillar-card h4 { color: var(--navy); margin-bottom: 0.5rem; }
+    .pillar-card .pill-label { display:inline-block; background:var(--gold); color:var(--navy); padding:0.2rem 0.6rem; border-radius:4px; font-size:0.7rem; font-weight:700; margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.04em;}
+    .pillar-card p { font-size: 0.88rem; color: #555; }
+
+    /* PUBS */
+    .pub-list { margin-top: 1.5rem; }
+    .pub-item {
+      padding: 1.2rem 1.5rem; margin-bottom: 1rem;
+      background: var(--white); border-left: 4px solid var(--teal);
+      border-radius: 0 4px 4px 0; box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+    }
+    .pub-item.forthcoming { border-left-color: var(--gold); }
+    .pub-item.review { border-left-color: #aaa; }
+    .pub-status {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.15rem 0.6rem; border-radius: 10px;
+      margin-bottom: 0.5rem;
+    }
+    .pub-status.published { background: #e0f4ea; color: var(--darkgrn); }
+    .pub-status.forthcoming { background: #fff3dc; color: #8a5a00; }
+    .pub-status.review { background: #f0f0f0; color: #666; }
+    .pub-ref { font-size: 0.9rem; color: #333; line-height: 1.6; }
+    .pub-ref em { font-style: italic; }
+    .pub-note { font-size: 0.8rem; color: var(--teal); margin-top: 0.4rem; }
+
+    /* MANDATES */
+    .mandate-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1.25rem; margin-top: 1.5rem;
+    }
+    .mandate-card {
+      background: var(--navy); color: var(--white);
+      padding: 1.5rem; border-radius: 6px;
+      border-bottom: 4px solid var(--green);
+    }
+    .mandate-card .company { font-size: 1rem; font-weight: 700; color: var(--green); margin-bottom: 0.3rem; }
+    .mandate-card .role { font-size: 0.85rem; opacity: 0.85; margin-bottom: 0.5rem; }
+    .mandate-card .detail { font-size: 0.82rem; opacity: 0.85; }
+
+    /* CONTACT */
+    #kontakt { background: var(--navy); color: var(--white); }
+    #kontakt h2.section-title { color: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem; }
+    @media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-icon {
+      background: var(--green); color: var(--white);
+      width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0; font-weight: 700;
+    }
+    .contact-item a { color: var(--green); text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+    .contact-item p { font-size: 0.9rem; opacity: 0.85; }
+
+    /* FOOTER */
+    footer { background: #0d1e30; color: rgba(255,255,255,0.5); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+    footer a { color: var(--green); text-decoration: none; }
+
+    /* QUOTE */
+    blockquote.intro {
+      border-left: 4px solid var(--green);
+      padding: 1rem 1.5rem; margin: 1.5rem 0;
+      background: var(--white); font-style: italic;
+      font-size: 1.05rem; color: var(--navy); border-radius: 0 4px 4px 0;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dr. <span>Christian Neusser</span></div>
+  <div class="hamburger" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  <div class="nav-menu" id="navMenu">
+    <a href="#profil"        onclick="closeMenu()">Profil</a>
+    <a href="#shared"        onclick="closeMenu()">Geteilte Rolle</a>
+    <a href="#musthave"      onclick="closeMenu()">Must-Haves</a>
+    <a href="#profilprofile" onclick="closeMenu()">EHiP-Profil</a>
+    <a href="#lebenslauf"    onclick="closeMenu()">Lebenslauf</a>
+    <a href="#lehre"         onclick="closeMenu()">Lehrkonzept</a>
+    <a href="#forschung"     onclick="closeMenu()">Forschung</a>
+    <a href="#publikationen" onclick="closeMenu()">Publikationen</a>
+    <a href="#hundert"       onclick="closeMenu()">100-Tage-Plan</a>
+    <a href="#mandate"       onclick="closeMenu()">Praxismandate</a>
+    <a href="#kontakt"       onclick="closeMenu()">Kontakt</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="container">
+    <div class="hero-badges">
+      <span class="badge gold">Bewerbung Professur Finance &amp; Accounting</span>
+    </div>
+    <h1>Dr. Christian Neusser</h1>
+    <p class="subtitle">DBA · MBA · MSc · Dipl.-Betriebswirt (FH)</p>
+    <p class="tagline">
+      Bewerbung auf die Professur für Finance &amp; Accounting (m/w/d) an der
+      Europäischen Hochschule für Innovation und Perspektive (EHiP), zum 01.08.2026.
+      Fakultät Wirtschaft &amp; Management, bundesweit, asynchrones Online-Fernstudium,
+      mit Engagement in der Unternehmensgruppe.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">25+ Jahre CFO/CEO/CRO Praxis</span>
+      <span class="badge">22 Jahre Hochschullehre</span>
+      <span class="badge">DBA Henley Straight Pass</span>
+      <span class="badge">IU Fernhochschule seit 2021</span>
+      <span class="badge green">§ 47 LHG BW erfüllt</span>
+    </div>
+    <a href="#shared" class="cta-btn">Zur Bewerbung</a>
+  </div>
+</section>
+
+<section id="profil">
+  <div class="container">
+    <h2 class="section-title">Profil</h2>
+    <div class="section-bar"></div>
+    <blockquote class="intro">
+      „Wissenschaftlich promoviert und unternehmerisch erprobt, ich verbinde 25 Jahre CFO- und Geschäftsführungspraxis
+      mit einer empirisch tiefen DBA-Forschung zu Governance und Reporting in Familien- und Mittelstandsunternehmen
+      und einer 22-jährigen Leidenschaft für Lehre, davon seit 2021 vollständig asynchron an der IU Internationalen Hochschule.“
+    </blockquote>
+    <div class="profile-grid">
+      <div class="profile-card">
+        <div class="icon">🎓</div>
+        <h4>Akademische Exzellenz</h4>
+        <p>DBA Straight Pass (Henley Business School, University of Reading, Januar 2026), MSc Business Management Research, Executive MBA. Diplom-Betriebswirt FH, Schwerpunkte Rechnungswesen, Controlling, Steuern. Bilanzbuchhalter IHK, Controller-Ausbildung I bis V, Restrukturierungsexperte FH.</p>
+      </div>
+      <div class="profile-card">
+        <div class="icon">🏭</div>
+        <h4>Finance &amp; Accounting in der Praxis</h4>
+        <p>12 Jahre CFO bei FATH Group, weitere CFO/CEO/CRO-Mandate (Riedel/Nachtmann, Küchen Quelle, Oerlikon, Groupe Atlantic, DB Regio). KPMG Transaction Services. IFRS, HGB, Konsolidierung, M&amp;A, Bewertung, Restrukturierung, Steuern.</p>
+      </div>
+      <div class="profile-card">
+        <div class="icon">💻</div>
+        <h4>Asynchrone Online-Lehre</h4>
+        <p>Seit 2021 Lehrbeauftragter an der IU Internationalen Hochschule (vollständig asynchron, knapp 2.000 Studierende). Eigene Lehrvideoproduktion seit 2020 an der DHBW Stuttgart. Eigener DBA an Henley komplett online absolviert.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shared">
+  <div class="container">
+    <h2 class="section-title">Die geteilte Rolle, warum mein Profil exakt passt</h2>
+    <div class="section-bar"></div>
+    <p>Die ausgeschriebene Stelle verbindet zwei Welten: fachliche Verantwortung für Finance &amp; Accounting in Lehre, Forschung und Hochschulentwicklung der EHiP auf der einen Seite, fachliches Engagement in der Unternehmensgruppe auf der anderen. Genau diese Doppelrolle lebe ich seit zwei Jahrzehnten als CFO und Hochschullehrer parallel.</p>
+
+    <div class="shared-grid">
+      <div class="shared-card">
+        <span class="shared-pct">EHiP</span>
+        <h4>Was ich an der Hochschule beitrage</h4>
+        <p>Asynchrone Lehre auf Bachelor- und Masterniveau, Forschung mit Anschluss an Europa, Digitalisierung und Nachhaltigkeit, curriculare Mitgestaltung im dualen Fernstudium und in der EHiP academy.</p>
+        <ul>
+          <li>Bachelor-Pflichtmodule: Buchführung, Bilanzierung, KLR, Investition &amp; Finanzierung, Controlling, Steuern</li>
+          <li>Master-Vertiefung: International Financial Reporting, Sustainability Reporting nach CSRD/ESRS, Unternehmensbewertung, Digital Finance &amp; Auditing</li>
+          <li>Eigene Lehrvideos im Flipped-Classroom-Format, Live-Tutorials und Online-Sprechstunden</li>
+          <li>Englischsprachige Module ab Bachelor 5. Semester</li>
+          <li>Drittmittel: BMBF, DFG, EU Horizon, Stiftungen, Schmalenbach</li>
+        </ul>
+      </div>
+      <div class="shared-card right">
+        <span class="shared-pct">Unternehmensgruppe</span>
+        <h4>Was ich in die Unternehmensgruppe einbringe</h4>
+        <p>CFO-Erfahrung aus 25 Jahren als Sparringspartner, Reviewer und Mentor. Konkrete Brücken zwischen Lehre, Forschung und realer Unternehmensarbeit der Unternehmensgruppe.</p>
+        <ul>
+          <li>Praxisfälle aus der Unternehmensgruppe (anonymisiert) als Lehrgegenstand</li>
+          <li>Praxisvorträge der Finance- und Controlling-Fachleute der Unternehmensgruppe</li>
+          <li>Master- und Bachelorthesen entlang konkreter Innovations- und Digitalisierungsprojekte</li>
+          <li>Interne Workshops zu IFRS-Update, ESG-Reporting, Process Mining, M&amp;A-Due-Diligence</li>
+          <li>Mentor für Finance-Nachwuchs der Unternehmensgruppe</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="musthave">
+  <div class="container">
+    <h2 class="section-title">Must-Have-Kriterien der Ausschreibung</h2>
+    <div class="section-bar"></div>
+    <p>Die EHiP formuliert in der Ausschreibung klar, was die ideale Person mitbringen soll. Hier die direkte Antwort, Punkt für Punkt:</p>
+
+    <div class="musthave-list">
+
+      <div class="musthave-item full">
+        <span class="musthave-status status-full">Voll erfüllt</span>
+        <h4>Einschlägiger Hochschulabschluss</h4>
+        <p>Diplom-Betriebswirt (FH), Schwerpunkte Rechnungswesen, Controlling, Finanzen und Steuern. Ergänzt durch Executive MBA, MSc Business Management Research und DBA Henley.</p>
+      </div>
+
+      <div class="musthave-item full">
+        <span class="musthave-status status-full">Voll erfüllt</span>
+        <h4>Voraussetzungen § 47 LHG BW (Promotion, Praxiserfahrung)</h4>
+        <p>DBA „Straight Pass“ Henley Business School / University of Reading, Januar 2026. UK QAA Doctoral Degree Characteristics 2020 stellen die volle PhD-Äquivalenz fest. Mehr als 25 Jahre einschlägige Berufspraxis.</p>
+      </div>
+
+      <div class="musthave-item full">
+        <span class="musthave-status status-full">Voll erfüllt</span>
+        <h4>Erfahrungen in der asynchronen Lehre, ideal an einer Fernhochschule</h4>
+        <p>Seit 10/2021 Lehrbeauftragter an der IU Internationalen Hochschule, der größten privaten Fernhochschule Deutschlands, vollständig asynchron, knapp 2.000 betreute Studierende. Seit 2020 Eigenproduktion von Lehrvideos an der DHBW Stuttgart (Flipped Classroom). Eigener DBA an Henley komplett online absolviert.</p>
+      </div>
+
+      <div class="musthave-item full">
+        <span class="musthave-status status-full">Voll erfüllt</span>
+        <h4>Spirit für eine private Hochschule und Aufbau-Engagement</h4>
+        <p>Sechs Jahre Lehrerfahrung an einer großen privaten Fernhochschule (IU). Aufbau von vier Tochtergesellschaften und drei Joint Ventures (FATH), Spin-off Islands Labs aus Küchen Quelle, konzernweites Restrukturierungsprogramm bei Groupe Atlantic. Aufbau-Naturell, kein Verwalter.</p>
+      </div>
+
+      <div class="musthave-item full">
+        <span class="musthave-status status-full">Voll erfüllt</span>
+        <h4>Teamspirit und kollaborative Zusammenarbeit</h4>
+        <p>Geteilte Verantwortung im Mittelstand (FATH), in der Beratung (4C Group seit 2018), im internationalen DBA-Kollegium (Henley) und im Ehrenamt (mehrjährige Vorstandstätigkeit BRK Erlangen-Höchstadt). Du-Kultur ist Standardarbeitsweise.</p>
+      </div>
+
+      <div class="musthave-item full">
+        <span class="musthave-status status-full">Voll erfüllt</span>
+        <h4>Forschungskonzept mit Anschluss an EHiP-Profil</h4>
+        <p>Drei Forschungslinien mit klarem Anschluss an Europa, Digitalisierung, Nachhaltigkeit: (A) Sustainability Reporting nach CSRD und ESRS, (B) KI in Accounting und Auditing, (C) Governance und Finance in mittelständischen Unternehmen. Realistisches Drittmittelziel 1,2 Mio. € über 5 Jahre.</p>
+      </div>
+
+      <div class="musthave-item full">
+        <span class="musthave-status status-full">Voll erfüllt</span>
+        <h4>Bereitschaft zum fachlichen Engagement in der Unternehmensgruppe</h4>
+        <p>CFO-Naturell und Beratungspraxis seit 2018 (4C Group). Engagement-Spektrum: Sparring, Reviewer, interne Workshops, Mentor für Finance-Nachwuchs. Konkretes Konzept im Anschreiben skizziert.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="profilprofile">
+  <div class="container">
+    <h2 class="section-title">Anschluss an das EHiP-Profil</h2>
+    <div class="section-bar"></div>
+    <p>Die EHiP setzt drei klare Schwerpunkte. Mein Forschungs- und Lehrprogramm liest sich wie eine direkte Antwort darauf.</p>
+
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <span class="pill-label">Profilfeld 1</span>
+        <h4>🇪🇺 Europa</h4>
+        <p>Vergleichende IFRS- und ESRS-Studien, europäische KMU-Finanzierungs- und Förderinstrumente, internationale Vergleichsforschung. Lehrkooperation mit Henley/Reading. Englischsprachige Module ab Bachelor 5. Semester.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="pill-label">Profilfeld 2</span>
+        <h4>💻 Digitalisierung</h4>
+        <p>KI in Accounting und Auditing, Process Mining, Continuous Auditing, ERP-getriebene Datenanalyse. Eigenes Mastermodul „Digital Finance &amp; Auditing“. BMBF-Förderlinie KI in der beruflichen Bildung.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="pill-label">Profilfeld 3</span>
+        <h4>🌱 Nachhaltigkeit</h4>
+        <p>Sustainability Reporting nach CSRD und ESRS, Doppelte Wesentlichkeit, ESG-Integration in Bewertung und Kapitalkosten. Eigenes Mastermodul, Drittmittelantrag in BMBF-Pilotlinie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lebenslauf">
+  <div class="container">
+    <h2 class="section-title">Lebenslauf</h2>
+    <div class="section-bar"></div>
+
+    <h3 style="margin-bottom:1rem;">Akademische Qualifikationen</h3>
+    <div class="acad-grid">
+      <div class="acad-card">
+        <span class="years">04/2021 – 01/2026</span>
+        <div class="degree">Doctor of Business Administration (DBA)</div>
+        <div class="inst">Henley Business School, University of Reading, UK</div>
+        <p class="note">„Navigating External Succession in Family-Owned Manufacturing Firms“ · Straight Pass · MSTM-Framework (Neusser, 2026).</p>
+      </div>
+      <div class="acad-card">
+        <span class="years">10/2018 – 04/2021</span>
+        <div class="degree">MSc Business Management Research</div>
+        <div class="inst">Henley Business School, University of Reading, UK</div>
+        <p class="note">Gesamtnote Merit · methodischer Fokus: qualitative und quantitative Sozialforschung.</p>
+      </div>
+      <div class="acad-card">
+        <span class="years">04/2014 – 09/2017</span>
+        <div class="degree">Executive MBA</div>
+        <div class="inst">Henley Business School, University of Reading, UK</div>
+        <p class="note">Leadership and General Management · Master Thesis zu Critical Success Factors externer Geschäftsführung in deutschen Familien-KMU.</p>
+      </div>
+      <div class="acad-card">
+        <span class="years">10/2001 – 06/2005</span>
+        <div class="degree">Diplom-Betriebswirt (FH)</div>
+        <div class="inst">Georg-Simon-Ohm Fachhochschule, Nürnberg</div>
+        <p class="note">Schwerpunkte: Rechnungswesen, Controlling, Finanzen, Steuern · Note 2,5.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:3rem; margin-bottom:1.5rem;">Geschäftsführung &amp; Finance/Accounting (Auswahl)</h3>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">11/2024 – 08/2025</div>
+        <div class="tl-title">Chief Restructuring Officer (CRO)</div>
+        <div class="tl-org">Groupe Atlantic S.A., Paris · Heizungs- und Wärmespeichertechnik · Umsatz 2,8 Mrd. €</div>
+        <div class="tl-body">Restrukturierung von fünf Werken in fünf Ländern. Aufbau konzernweites PMO. <strong>100 Mio. € Restrukturierungs- und Investitionsbudget, 1.500 MA.</strong></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">10/2020 – 06/2022</div>
+        <div class="tl-title">Geschäftsführer / Managing Director</div>
+        <div class="tl-org">Küchen Quelle GmbH, Islands Labs GmbH, Home Furniture Group GmbH</div>
+        <div class="tl-body">GmbH-Geschäftsführung in mehreren Gesellschaften. Aufbau Plattform-Geschäftsmodell (Islands Labs). Power-BI-Reporting, automatisierter Buchhaltungs-Workflow. <strong>Budget 70 Mio. €, 34 MA.</strong></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">01/2018 – 12/2025</div>
+        <div class="tl-title">Associate Partner (selbständig)</div>
+        <div class="tl-org">4C GROUP AG Management Beratung, München</div>
+        <div class="tl-body">Mandate für eigentümergeführte und mittelständische Unternehmen: Nachfolge, Wachstum, Sanierung, Bewertung, Reporting. Branchen Maschinenbau, Banken &amp; Versicherungen, ÖPNV, Prozessindustrie.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">01/2017 – 08/2017</div>
+        <div class="tl-title">Geschäftsführer CFO / CEO</div>
+        <div class="tl-org">Riedel Glas / Nachtmann Gruppe, Weiden / Kufstein</div>
+        <div class="tl-body">GmbH-Geschäftsführung in einem klassischen Familienunternehmen. Begleitung Generationenwechsel und Restrukturierung. <strong>Budget 80 Mio. €, 120 MA.</strong></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">05/2005 – 12/2016</div>
+        <div class="tl-title">Kaufmännischer Geschäftsführer (CFO) &amp; Managing Director</div>
+        <div class="tl-org">FATH Group, Spalt / Orlando / Budapest / Shanghai · Internationaler Maschinenbau-Mittelstand</div>
+        <div class="tl-body"><strong>12 Jahre CFO im wachsenden Maschinenbau-Mittelständler.</strong> Aufbau von 4 Tochtergesellschaften und 3 Joint Ventures (US, HU, CN). HGB- und IFRS-nahes Reporting, Konsolidierung, Forecasting, Banken- und Investorenkommunikation, Wirtschaftsprüfung, Steuern, M&amp;A, Lean Management. Abwendung drohender Insolvenz 2009. <strong>20 Mio. € Budget, bis 45 Direct Reports.</strong></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">10/2012 – 09/2013</div>
+        <div class="tl-title">Carve-out Manager</div>
+        <div class="tl-org">Siemens AG, München</div>
+        <div class="tl-body">PMO-Etablierung. Carve-out-Regeln und Meilensteinplanung. Erfolgreicher Abschluss im Zeit- und Budgetrahmen.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">05/2002 – 04/2004</div>
+        <div class="tl-title">Senior Associate – Transaction Services</div>
+        <div class="tl-org">KPMG AG, Frankfurt</div>
+        <div class="tl-body">Financial Due Diligence, Bewertung, Restrukturierung; Earnings-Quality-Analysen, internationale Mandate.</div>
+      </div>
+
+    </div>
+
+    <h3 style="margin-top:3rem; margin-bottom:1rem;">Lehr- und Trainertätigkeit (seit 2004)</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">seit 04/2023</div>
+        <div class="tl-title">Associate / Visiting Lecturer (Gastprofessur)</div>
+        <div class="tl-org">Henley Business School, University of Reading, UK</div>
+        <div class="tl-body">Englischsprachige Lehre und Betreuung auf DBA-Ebene: Corporate Finance, Family Business Governance, Methodologie. Mitwirkung an Doktorandenkolloquien und Defenses.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">seit 10/2021</div>
+        <div class="tl-title">Lehrbeauftragter (vollständig asynchron, online)</div>
+        <div class="tl-org">IU Internationale Hochschule (größte private Fernhochschule Deutschlands)</div>
+        <div class="tl-body">Bachelor- und Masterkurse: Unternehmensbewertung, Strategisches Management, Personal- und Unternehmensführung. <strong>Knapp 2.000 betreute Studierende</strong> im asynchronen Format mit Skripten, Lehrvideos, Tutorials, Online-Klausuren.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">10/2005 – 09/2021</div>
+        <div class="tl-title">Dozent (Bachelor und Master)</div>
+        <div class="tl-org">Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)</div>
+        <div class="tl-body">16 Jahre Modul „Businessplanerstellung und Finanzplanung“, daneben Industrielles Management und Projektmanagement.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">seit 10/2004</div>
+        <div class="tl-title">Lehrbeauftragter (Bachelor, Wirtschaftsingenieurwesen)</div>
+        <div class="tl-org">Duale Hochschule Baden-Württemberg (DHBW), Stuttgart</div>
+        <div class="tl-body">Rechnungslegung, Kostenrechnung, Controlling, Unternehmensführung, Verhandlungsführung. <strong>Seit 2020 mit eigener Lehrvideoproduktion (Flipped Classroom).</strong></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">seit 06/2010</div>
+        <div class="tl-title">Trainer und Coach für PM und Finance</div>
+        <div class="tl-org">Ottmann &amp; Partner GmbH, Nürnberg</div>
+        <div class="tl-body">Über 100 Seminare, 1.000+ Teilnehmende. Referenzen: Siemens, Lanxess, 1&amp;1 Versatel, Robert Bosch, Deutsche Bank.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lehre">
+  <div class="container">
+    <h2 class="section-title">Lehrkonzept, Finance &amp; Accounting asynchron lehrbar</h2>
+    <div class="section-bar"></div>
+    <p style="margin-bottom:1rem;">
+      Drei didaktische Säulen, <strong>Constructive Alignment (Biggs &amp; Tang)</strong>,
+      <strong>Cognitive Load und Multimedia Learning (Sweller, Mayer)</strong> und
+      <strong>Self-Regulated Learning (Zimmerman, Pintrich)</strong>, ergänzt durch eigene Praxisfälle aus 25 Jahren CFO-Tätigkeit.
+    </p>
+
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="tc-icon">📒</div>
+        <h4>Bachelor: Buchführung &amp; Bilanzierung</h4>
+        <p>Buchungslogik, HGB-Bilanzierung, latente Steuern, Earnings Quality. Asynchrones Skript, eigene Lehrvideos, Self-Assessments mit Feedback.</p>
+      </div>
+      <div class="teach-card">
+        <div class="tc-icon">📊</div>
+        <h4>Bachelor: KLR &amp; Controlling</h4>
+        <p>Voll- und Teilkostenrechnung, Prozesskostenrechnung, Balanced Scorecard, Reporting-Architekturen. Anwendungsfälle aus Industrie und Dienstleistung.</p>
+      </div>
+      <div class="teach-card">
+        <div class="tc-icon">💶</div>
+        <h4>Bachelor: Investition, Finanzierung &amp; Steuern</h4>
+        <p>Investitionsrechnung, Eigen- und Fremdfinanzierung, KMU-Förderprogramme, betriebliche Steuern. Internationale und europäische Instrumente.</p>
+      </div>
+      <div class="teach-card">
+        <div class="tc-icon">🇪🇺</div>
+        <h4>Master: International Financial Reporting (IFRS)</h4>
+        <p>IFRS Standards, Konzernabschluss, Currency Translation, Financial Instruments, Leasing. Englischsprachig.</p>
+      </div>
+      <div class="teach-card">
+        <div class="tc-icon">🌱</div>
+        <h4>Master: Sustainability Reporting (CSRD/ESRS)</h4>
+        <p>Doppelte Wesentlichkeit, ESRS-Datenpunkte, Datenarchitektur, Sustainability Assurance, Greenwashing-Risiken. Fall: ESEF-Filing eines deutschen Mittelständlers.</p>
+      </div>
+      <div class="teach-card">
+        <div class="tc-icon">🤖</div>
+        <h4>Master: Digital Finance &amp; Auditing</h4>
+        <p>KI in Accounting, Process Mining, Continuous Auditing, RPA, ERP-Datenanalyse, IT-Compliance. Live-Datensätze und Pilot-Aufgaben.</p>
+      </div>
+      <div class="teach-card">
+        <div class="tc-icon">⚖️</div>
+        <h4>Master: Unternehmensbewertung &amp; M&amp;A</h4>
+        <p>DCF, Multiples, Realoptionen, Bewertung in der digitalen Wirtschaft, Bewertung von KMU und Familienunternehmen. Eigene M&amp;A-Praxisfälle.</p>
+      </div>
+      <div class="teach-card">
+        <div class="tc-icon">🧠</div>
+        <h4>Master: Forschungsdesign Finance &amp; Accounting</h4>
+        <p>Empirische Methoden, Archivdaten, Experimente, qualitative Forschung in Audit und Reporting. Methodische Vorbereitung der Masterthesis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="forschung">
+  <div class="container">
+    <h2 class="section-title">Forschungsagenda</h2>
+    <div class="section-bar"></div>
+    <p style="margin-bottom:1.5rem;">
+      Drei aufeinander aufbauende Forschungslinien für die fünf Jahre der ersten Berufungsperiode, mit klarem Anschluss an die EHiP-Profilthemen
+      <strong>Europa</strong>, <strong>Digitalisierung</strong>, <strong>Nachhaltigkeit</strong> und an die Drittmittelakquise.
+    </p>
+
+    <div class="research-grid">
+      <div class="research-card">
+        <span class="rline">Linie A</span>
+        <h4>Sustainability Reporting nach CSRD &amp; ESRS</h4>
+        <ul>
+          <li>Implementierung in deutschen und europäischen Mittelständlern</li>
+          <li>Effekte auf Kapitalkosten, Kreditzugang, Bewertung</li>
+          <li>Sustainability Assurance und Wirtschaftsprüfung</li>
+          <li>Greenwashing-Erkennung mit Textanalyse auf ESEF-Filings</li>
+          <li>Mittel: BMBF, EU Horizon Cluster 2, DAAD/PROMOS, Stiftung Familienunternehmen</li>
+        </ul>
+      </div>
+      <div class="research-card">
+        <span class="rline">Linie B</span>
+        <h4>KI in Accounting &amp; Auditing</h4>
+        <ul>
+          <li>Aufgabenprofile mit KI-Hebelpotenzial in Accounting und Audit</li>
+          <li>Continuous Auditing: Qualität, Honorare, Berufsbilder</li>
+          <li>Governance-Strukturen für KI-gestützte Closing- und Bewertungsprozesse</li>
+          <li>Didaktische Implikationen für Lehrformate (auch in der EHiP)</li>
+          <li>Mittel: BMBF KI-in-Bildung, DFG, Big Four-Industriedrittmittel</li>
+        </ul>
+      </div>
+      <div class="research-card">
+        <span class="rline">Linie C</span>
+        <h4>Governance, Reporting &amp; Finance im Mittelstand</h4>
+        <ul>
+          <li>MSTM-Framework (Neusser, 2026): Reporting-, Vergütungs-, Governance-Strukturen</li>
+          <li>Effekte externer GFs/CFOs auf Earnings Quality und Kapitalkosten</li>
+          <li>Female Successors und Female CFOs in Reporting- und Investitionsentscheidungen</li>
+          <li>Bewertung in der Generationenwechsel-Logik</li>
+          <li>Mittel: Stiftung Familienunternehmen, INTES, FBN Deutschland, DAAD</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2rem; margin-bottom:0.75rem;">Ziel-Journals</h3>
+    <div class="journal-pills">
+      <span class="j-pill gold">European Accounting Review</span>
+      <span class="j-pill">The Accounting Review</span>
+      <span class="j-pill">Journal of Accounting and Economics</span>
+      <span class="j-pill">Contemporary Accounting Research</span>
+      <span class="j-pill">Auditing: A Journal of Practice and Theory</span>
+      <span class="j-pill">Accounting, Organizations and Society</span>
+      <span class="j-pill">Schmalenbach Journal of Business Research</span>
+      <span class="j-pill">Journal of Family Business Strategy</span>
+    </div>
+
+    <div style="margin-top:2rem; background:var(--white); padding:1.5rem; border-radius:6px; box-shadow:0 1px 5px rgba(0,0,0,0.07);">
+      <h3>Drittmittelziel</h3>
+      <p style="font-size:0.9rem; margin-top:0.5rem;">
+        <strong>Kumuliert mindestens 1,2 Mio. € über 5 Jahre</strong>, davon mindestens 50 Prozent Konsortialmittel und mindestens 30 Prozent in Kooperation mit der Unternehmensgruppe.
+        Adressierte Programme: <strong>BMBF</strong> (CSRD und KI-in-Bildung), <strong>DFG</strong> (Sachbeihilfe),
+        <strong>EU Horizon Europe</strong> (Cluster 2 und 4), <strong>Schmalenbach-Stiftung</strong>,
+        <strong>Stiftung Familienunternehmen</strong>, <strong>DAAD/Erasmus+</strong>, <strong>Big Four Industriedrittmittel</strong>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="publikationen">
+  <div class="container">
+    <h2 class="section-title">Publikationen</h2>
+    <div class="section-bar"></div>
+    <p style="font-size:0.88rem; color:#666; margin-bottom:1.5rem;">Alle Angaben in APA 7. ORCID: <a href="https://orcid.org/0000-0001-6484-1421" target="_blank" style="color:var(--teal);">0000-0001-6484-1421</a></p>
+
+    <div class="pub-list">
+      <div class="pub-item">
+        <span class="pub-status published">Erschienen · Open Access · ABS 2</span>
+        <p class="pub-ref">Neusser, C. (2025). <em>Ecological succession as a model for family business transitions: Integrating organizational ecology with succession-based governance in multigenerational enterprises.</em> Journal of Family Business Strategy. https://doi.org/10.1016/j.jfbs.2025.100698</p>
+        <p class="pub-note">Konzept: ökologische Sukzession als Erklärungsrahmen für Familienunternehmensübergänge.</p>
+      </div>
+      <div class="pub-item">
+        <span class="pub-status published">Dissertationsschrift · Straight Pass</span>
+        <p class="pub-ref">Neusser, C. (2026). <em>Navigating External Succession in Family-Owned Manufacturing Firms.</em> Doctoral dissertation (DBA), Henley Business School, University of Reading.</p>
+        <p class="pub-note">MSTM-Framework · 102 Interviews · 42 Unternehmen · Gioia-Methode.</p>
+      </div>
+      <div class="pub-item">
+        <span class="pub-status published">Monographie</span>
+        <p class="pub-ref">Neusser, C. (2018). <em>Critical Success Factors in the Transition of German Family-owned Manufacturing SME Companies to External Management.</em> Verlag Dr. Kovač.</p>
+      </div>
+      <div class="pub-item">
+        <span class="pub-status published">Peer-Reviewed Article</span>
+        <p class="pub-ref">Brem, A., Kreusel, N., &amp; Neusser, C. (2008). <em>Performance measurement in SMEs: Literature review and results from a German case study.</em> International Journal of Globalisation and Small Business, 2(4), 411–427.</p>
+        <p class="pub-note">Frühe Arbeit zu Performance Measurement im KMU-Kontext.</p>
+      </div>
+
+      <div class="pub-item forthcoming">
+        <span class="pub-status forthcoming">Forthcoming · Edward Elgar</span>
+        <p class="pub-ref">Neusser, C., &amp; Belitski, M. (forthcoming). Ecological Models in Family Business Succession: A Framework for Sustainable Innovation and Resilience. In T. Clauss, A. Calabrò, &amp; A. Heider (Eds.), <em>Elgar Companion to Family Business and the United Nations Sustainable Development Goals.</em> Edward Elgar Publishing.</p>
+      </div>
+      <div class="pub-item forthcoming">
+        <span class="pub-status forthcoming">Forthcoming · ZfKE</span>
+        <p class="pub-ref">Neusser, C., &amp; Weller, M. (forthcoming). Reframing Innovation: How Female Successors Redefine Risk, Time, and Impact in Family SMEs. <em>ZfKE, Zeitschrift für KMU und Entrepreneurship.</em></p>
+      </div>
+
+      <div class="pub-item review">
+        <span class="pub-status review">Under Review · ABS 4*</span>
+        <p class="pub-ref">Neusser, C., Vershinina, N., Mismetti, M., &amp; De Massis, A. (under review). Innovation pathways in family firms: Governance, succession, and crisis adaptation. <em>Entrepreneurship Theory and Practice.</em></p>
+      </div>
+      <div class="pub-item review">
+        <span class="pub-status review">Under Review · ABS 3</span>
+        <p class="pub-ref">Neusser, C., &amp; Belitski, M. (under review). Navigating family business succession: Balancing tradition and change. <em>Family Business Review.</em></p>
+      </div>
+      <div class="pub-item review">
+        <span class="pub-status review">Under Review · ABS 2</span>
+        <p class="pub-ref">Neusser, C. (under review). Inward theorizing ecological resilience and evolutionary dynamics in family business succession. <em>Journal of Family Business Strategy.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hundert">
+  <div class="container">
+    <h2 class="section-title">100-Tage-Plan</h2>
+    <div class="section-bar"></div>
+    <p style="margin-bottom:1rem;">Operative Roadmap für die ersten 100 Tage als Professor:in für Finance &amp; Accounting an der EHiP.</p>
+
+    <div class="phase-flow">
+      <div class="phase-item">
+        <span class="phase-num">Tag 1–30</span>
+        <span class="phase-name">Sichten &amp; Hören</span>
+        <span class="phase-desc">Bestandsaufnahme: Modulkatalog, Studienbriefe, LMS, Videoprodukte. Gespräche mit Studiengangsleitung, Tutorenteam, Unternehmensgruppe.</span>
+      </div>
+      <div class="phase-item">
+        <span class="phase-num">Tag 30–60</span>
+        <span class="phase-name">Pilot-Modul</span>
+        <span class="phase-desc">Update-Plan für ein Pilot-Modul (z.B. Sustainability Reporting CSRD/ESRS), erste neue Lernvideos, A/B-Test mit Studierendengruppe.</span>
+      </div>
+      <div class="phase-item">
+        <span class="phase-num">Tag 45–75</span>
+        <span class="phase-name">Curriculare Vorschläge</span>
+        <span class="phase-desc">Schärfung von Modulen entlang Europa, Digitalisierung, Nachhaltigkeit. Erste Vorschläge an die Fakultät.</span>
+      </div>
+      <div class="phase-item">
+        <span class="phase-num">Tag 60–90</span>
+        <span class="phase-name">Unternehmensgruppe</span>
+        <span class="phase-desc">Erstes synchrones Format mit der Unternehmensgruppe. Themenpool für Master- und Bachelorthesen aus realen Projekten.</span>
+      </div>
+      <div class="phase-item phase-end">
+        <span class="phase-num">Tag 90–100</span>
+        <span class="phase-name">Drittmittel &amp; Sichtbarkeit</span>
+        <span class="phase-desc">Erste Drittmittel-Antragsskizze (BMBF/DFG). Anmeldung Konferenzbeiträge (Schmalenbach-Tagung, EAA, ICV).</span>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2.5rem; margin-bottom:0.5rem;">Zielgrößen für die ersten 5 Jahre</h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:1rem; margin-top:1rem;">
+      <div style="background:var(--white); padding:1rem; border-radius:6px; box-shadow:0 1px 5px rgba(0,0,0,0.07); border-left:4px solid var(--green);">
+        <strong style="color:var(--navy);">Eigene Lehrvideos</strong>
+        <p style="font-size:0.85rem; margin-top:0.4rem;">≥ 200 Lehrvideos in 5 Jahren über alle Module</p>
+      </div>
+      <div style="background:var(--white); padding:1rem; border-radius:6px; box-shadow:0 1px 5px rgba(0,0,0,0.07); border-left:4px solid var(--green);">
+        <strong style="color:var(--navy);">Eingeworbene Drittmittel</strong>
+        <p style="font-size:0.85rem; margin-top:0.4rem;">≥ 1,2 Mio. € kumuliert über 5 Jahre</p>
+      </div>
+      <div style="background:var(--white); padding:1rem; border-radius:6px; box-shadow:0 1px 5px rgba(0,0,0,0.07); border-left:4px solid var(--green);">
+        <strong style="color:var(--navy);">Peer-Reviewed Publikationen</strong>
+        <p style="font-size:0.85rem; margin-top:0.4rem;">≥ 6 weitere ABS-2- bis 4*-Veröffentlichungen</p>
+      </div>
+      <div style="background:var(--white); padding:1rem; border-radius:6px; box-shadow:0 1px 5px rgba(0,0,0,0.07); border-left:4px solid var(--green);">
+        <strong style="color:var(--navy);">Engagement Unternehmensgruppe</strong>
+        <p style="font-size:0.85rem; margin-top:0.4rem;">≥ 4 interne Workshops pro Jahr (IFRS, ESG, KI, M&amp;A)</p>
+      </div>
+      <div style="background:var(--white); padding:1rem; border-radius:6px; box-shadow:0 1px 5px rgba(0,0,0,0.07); border-left:4px solid var(--green);">
+        <strong style="color:var(--navy);">Master- und Bachelorthesen</strong>
+        <p style="font-size:0.85rem; margin-top:0.4rem;">≥ 25 betreute Thesen pro Jahr im Vollbetrieb</p>
+      </div>
+      <div style="background:var(--white); padding:1rem; border-radius:6px; box-shadow:0 1px 5px rgba(0,0,0,0.07); border-left:4px solid var(--green);">
+        <strong style="color:var(--navy);">Internationale Sichtbarkeit</strong>
+        <p style="font-size:0.85rem; margin-top:0.4rem;">≥ 2 Konferenzbeiträge / Jahr (EAA, AAA, Schmalenbach)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mandate">
+  <div class="container">
+    <h2 class="section-title">Praxismandate</h2>
+    <div class="section-bar"></div>
+    <p style="margin-bottom:1.5rem;">
+      Vier exemplarische Mandate illustrieren die Breite und Tiefe meiner Praxisexpertise im Bereich Finance &amp; Accounting,
+      vom internationalen Konzern bis zum Mittelstand und zur Wirtschaftsprüfung.
+    </p>
+    <div class="mandate-grid">
+      <div class="mandate-card">
+        <div class="company">FATH Group</div>
+        <div class="role">CFO/MD · Spalt / Orlando / Budapest / Shanghai · 2005–2016</div>
+        <div class="detail">12 Jahre CFO-Verantwortung. Aufbau Reporting-Architektur, IFRS-nahe Konsolidierung, Working-Capital-Steuerung. Förderanträge BAFA/ZIM/KfW. Banken-Pitches. Abwendung drohender Insolvenz 2009.</div>
+      </div>
+      <div class="mandate-card">
+        <div class="company">KPMG Transaction Services</div>
+        <div class="role">Senior Associate · Frankfurt · 2002–2004</div>
+        <div class="detail">Financial Due Diligence, IFRS- und HGB-Analyse, Earnings Quality, Bewertungs- und Restrukturierungsmandate. Internationale Mandate (UK, NL, US).</div>
+      </div>
+      <div class="mandate-card">
+        <div class="company">Groupe Atlantic</div>
+        <div class="role">CRO · Paris · 2024–2025</div>
+        <div class="detail">Restrukturierung von fünf Werken in fünf Ländern. Aufbau konzernweites PMO. 100 Mio. € Restrukturierungsbudget, 1.500 MA.</div>
+      </div>
+      <div class="mandate-card">
+        <div class="company">4C GROUP AG</div>
+        <div class="role">Associate Partner · seit 2018</div>
+        <div class="detail">Mandate für Mittelständler und Familienunternehmen: Bewertung, Reporting, Nachfolge, Sanierung. Branchen Maschinenbau, ÖPNV, Banken/Versicherungen, Prozessindustrie.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="container">
+    <h2 class="section-title">Kontakt</h2>
+    <div class="section-bar"></div>
+
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <strong style="color:var(--green);">E-Mail</strong>
+          <p><a href="mailto:christian.neusser@me.com">christian.neusser@me.com</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <strong style="color:var(--green);">Telefon</strong>
+          <p style="color:rgba(255,255,255,0.85);">0151 / 62 50 08 02</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🏠</div>
+        <div>
+          <strong style="color:var(--green);">Adresse</strong>
+          <p style="color:rgba(255,255,255,0.85);">Helene-Lange-Str. 28 · 91056 Erlangen</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🔬</div>
+        <div>
+          <strong style="color:var(--green);">ORCID</strong>
+          <p><a href="https://orcid.org/0000-0001-6484-1421" target="_blank">0000-0001-6484-1421</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <strong style="color:var(--green);">Website</strong>
+          <p><a href="https://cneusser.github.io/EHiP/" target="_blank">cneusser.github.io/EHiP</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📋</div>
+        <div>
+          <strong style="color:var(--green);">Stellenausschreibung</strong>
+          <p style="color:rgba(255,255,255,0.85);">Professur Finance &amp; Accounting (m/w/d)<br>Europäische Hochschule für Innovation und Perspektive (EHiP) · Bewerbungsfrist 30.04.2026</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Dr. Christian Neusser, DBA, MBA, MSc &nbsp;·&nbsp; Bewerbung Professur Finance &amp; Accounting &nbsp;·&nbsp; Europäische Hochschule für Innovation und Perspektive (EHiP) &nbsp;·&nbsp; Bewerbungsfrist 30.04.2026</p>
+  <p style="margin-top:0.5rem;">
+    <a href="mailto:christian.neusser@me.com">christian.neusser@me.com</a> &nbsp;·&nbsp;
+    ORCID <a href="https://orcid.org/0000-0001-6484-1421">0000-0001-6484-1421</a> &nbsp;·&nbsp;
+    <a href="https://cneusser.github.io/EHiP/">cneusser.github.io/EHiP</a>
+  </p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const ham = document.getElementById('ham');
+    const menu = document.getElementById('navMenu');
+    ham.classList.toggle('active');
+    menu.classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('ham').classList.remove('active');
+    document.getElementById('navMenu').classList.remove('open');
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
